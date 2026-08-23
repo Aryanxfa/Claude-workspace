@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.IntentInterceptor">
+
+        <!--
+          A single activity that is BOTH the launcher entry point and a
+          registered handler for upi:// links. When another app fires an
+          implicit ACTION_VIEW intent for a upi:// URI, Android's chooser
+          will list this app; picking it dumps the full intent contents
+          (action, URI, query params, extras) instead of processing the
+          payment, which is what makes it useful for debugging.
+
+          To intercept additional schemes/hosts your app under test uses
+          (e.g. a custom scheme, or an https App Link), add more
+          <data android:scheme="..." android:host="..." /> entries to the
+          second intent-filter below.
+        -->
+        <activity
+            android:name=".InterceptorActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="upi" />
+            </intent-filter>
+
+        </activity>
+    </application>
+
+</manifest>
